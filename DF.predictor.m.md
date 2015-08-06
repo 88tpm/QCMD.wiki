@@ -21,18 +21,19 @@ DF_predictor_slaved.m
 This loops through the harmonics and calls up the voight_rel.m function to calculate the frequency and dissipation  values. It has been modified to work for macro_DF_predictor.m
 
 DF_predictor_core.m
+
 This loops through the harmonics and calls up the voight_rel.m function to calculate the frequency and dissipation  values. This function is called if only one 'set' of changes are under investigation i.e. controls.run_all is 0 or FALSE.
 
-
 DvsF_2D.m
+
 Simple bit of code to plot the frequency and dissipation plots for a single harmonic
 
-
 DvsF_2D_all.m
+
 Simple bit of code to plot the frequency and dissipation plots for all harmonics
 
-
 DvsF_threebythree.m
+
 This plots the graph with 9 sub-graphs and legends to give the overview of the frequency vs dissipation changes for all combinations of two variables.
 ### Help text
     %   This function simulates a dissipation vs. frequency plot from 
