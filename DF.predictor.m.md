@@ -1,20 +1,39 @@
 # DF.predictor.m
 ## What it does
-Simulates the a full QCM-D response. You can select how long neat buffer runs through the cell, the length of time that the enzyme of modification solution is in the cell and then how long the cell is left in neat buffer once again. Many of the layers physical properties can be vairied, as can the effect of the enzyme/modifier on the bulk properties of the solution, the rate of dilution once the neat buffer is re added, the absorption constant between the enzyme/modifier and the sensor.
+This calculates detailed frequency vs dissipation plots based upon changes in the layer and bulk solution properties. These change with an exponential dependence. The layers: thickness; density; viscosity and shear values can be varied as can the time and time step of the experiment. The aim of this code is to provide plots that you can directly compare with real data and work out if your layer is loosing mass, undergoing densification etc.
 
-The function will then give you the numerical values for layer, bulk and sensor properites as an output and can be told to plot graphs for: dissipation vs frequency for a given harmonic; base frequency vs time; solution viscosity vs time; solution density vs time; layer shear vs time; layer viscosity vs time; layer coverage vs time; enzyme/modifier concentration vs time; layer density vs time; layer thickness vs time.
-
-It will also produce a QCM-D simulated response of dissipation and frequency vs time for harmonics 1 to 13. There is also the option to normalise these responses (as most QCM-D software does).
+It can plot graphs for: dissipation vs frequency for a given harmonic; dissipation vs frequency for all harmonics;  a 3 by three dissipation vs frequency for a given harmonic with the two variables occupying the super x and y axis (using the code this plot will make more sense); the previous plot for all harmonics; layer shear vs time; layer viscosity vs time; layer density vs time; layer thickness vs time. There is also the option to normalise the frequency and dissipation responses (as most QCM-D software does).
 
 ### Launch text
 DF_predictor(controls,graphs)
 ### Structures
-"controls_QCMD.mat" & "graphs_QCMD.mat" & "inputs_QCMD.mat"
+"controls_DvsF.mat" & "graphs_DvsF.mat"
 ### Internal functions
 voight_rel.m
 
 This function calculated the frequency and dissipation response based upon the inputs given to it.
 
+macro_DF_predictor.m
+
+This function loops through the 9 combinations of the two variables and calls up DF_predictor_slaved to calculate them. It then stores these calculates all of the correct labels and passes them onto DvsF_threebythree.m
+
+DF_predictor_slaved.m
+This loops through the harmonics and calls up the voight_rel.m function to calculate the frequency and dissipation  values. It has been modified to work for macro_DF_predictor.m
+
+DF_predictor_core.m
+This loops through the harmonics and calls up the voight_rel.m function to calculate the frequency and dissipation  values. This function is called if only one 'set' of changes are under investigation i.e. controls.run_all is 0 or FALSE.
+
+
+DvsF_2D.m
+Simple bit of code to plot the frequency and dissipation plots for a single harmonic
+
+
+DvsF_2D_all.m
+Simple bit of code to plot the frequency and dissipation plots for all harmonics
+
+
+DvsF_threebythree.m
+This plots the graph with 9 sub-graphs and legends to give the overview of the frequency vs dissipation changes for all combinations of two variables.
 ### Help text
     %   This function simulates a dissipation vs. frequency plot from 
     %   exponential changes in shear, viscosity, thickness and density, each
