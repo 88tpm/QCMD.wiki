@@ -1,4 +1,4 @@
-# Adlayer_change.m
+# adlayer_change.m
 
 ## What it does
 Simulates the QCM-D response to changes in the viscoelastic properties of a thin film and the solution surrounding it. It models an already absorbed layer on the surface of the sensor who's properties can change exponentially from an initial to final value for: layer density; layer viscosity; layer thickness; layer shear value; solution density and solution viscosity. The function will then give you the numerical values for these as an output and can be told to plot graphs for: dissipation vs frequency for a given harmonic; dissipation vs frequency vs time for a given harmonic, (this graph can be displayed as a '3D wall view'); base frequency vs time; solution viscosity vs time; solution density vs time; layer shear vs time; layer viscosity vs time; layer density vs time; layer thickness vs time.
